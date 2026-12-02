@@ -229,7 +229,17 @@
     .product-card:nth-child(3) .book-shape { background: #9a8170; color: #f8f1e8; transform: rotate(-2deg); }
     .book-small { font: 8px var(--sans); letter-spacing: 2px; }
     .book-title { font-size: 19px; letter-spacing: 3px; text-align: center; line-height: 1.8; }
+
     .product-info { padding: 22px; text-align: center; }
+    .product-category { display:inline-block; margin-bottom:10px; color:var(--olive); font:10px var(--sans); letter-spacing:1px; }
+    .product-price { display:block; margin-top:16px; color:var(--brown-dark); font:600 17px var(--sans); }
+    .add-cart { margin-top:14px; width:100%; min-height:42px; border:0; color:white; background:var(--brown); font:11px var(--sans); letter-spacing:1px; cursor:pointer; }
+    .add-cart:hover { background:var(--brown-dark); }
+    .demo-notice { margin:28px 0 0; text-align:center; color:var(--muted); font:11px var(--sans); letter-spacing:.5px; }
+    .product-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    @media(max-width:800px) { .product-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media(max-width:480px) { .product-grid { grid-template-columns:1fr; } }
+
     .product-info h3 { margin: 0 0 9px; font-size: 17px; font-weight: 500; letter-spacing: 2px; }
     .product-info p { margin: 0; color: var(--muted); font-size: 12px; }
     .coming-soon {
@@ -414,20 +424,33 @@
           <h2>書房選品</h2>
           <p>為值得細讀的文字，留一個位置。</p>
         </div>
-        <div class="product-grid">
+        <div class="product-grid" id="productGrid">
           <article class="product-card">
-            <div class="product-art"><div class="book-shape"><span class="book-small">PROVERBS BOOKSTORE</span><span class="book-title">在恩典<br>之中</span><span class="book-small">A JOURNEY OF GRACE</span></div></div>
-            <div class="product-info"><h3>信仰與恩典</h3><p>為心靈預備一段安靜時光</p><span class="coming-soon">選品準備中</span></div>
+            <div class="product-art"><div class="book-shape"><span class="book-small">SAMPLE BOOK</span><span class="book-title">與主<br>同行</span><span class="book-small">FAITH & LIFE</span></div></div>
+            <div class="product-info"><span class="product-category">信仰與聖經</span><h3>與主同行：在日常中學習信靠</h3><p>以簡單的默想與經文，陪伴每天的信仰生活。</p><strong class="product-price">NT$ 380</strong><button class="add-cart" data-product="sample-01">加入購物車</button></div>
           </article>
           <article class="product-card">
-            <div class="product-art"><div class="book-shape"><span class="book-small">PROVERBS BOOKSTORE</span><span class="book-title">每日<br>同行</span><span class="book-small">DAILY DEVOTION</span></div></div>
-            <div class="product-info"><h3>靈修與日常</h3><p>讓信仰成為生活的節奏</p><span class="coming-soon">選品準備中</span></div>
+            <div class="product-art"><div class="book-shape"><span class="book-small">SAMPLE BOOK</span><span class="book-title">安靜<br>等候</span><span class="book-small">DAILY DEVOTION</span></div></div>
+            <div class="product-info"><span class="product-category">靈修與生活</span><h3>安靜等候：四十日靈修練習</h3><p>在忙碌之中，重新找回安靜親近神的時刻。</p><strong class="product-price">NT$ 420</strong><button class="add-cart" data-product="sample-02">加入購物車</button></div>
           </article>
           <article class="product-card">
-            <div class="product-art"><div class="book-shape"><span class="book-small">PROVERBS BOOKSTORE</span><span class="book-title">生命<br>更新</span><span class="book-small">GROW IN FAITH</span></div></div>
-            <div class="product-info"><h3>生命與成長</h3><p>在閱讀中看見新的可能</p><span class="coming-soon">選品準備中</span></div>
+            <div class="product-art"><div class="book-shape"><span class="book-small">SAMPLE BOOK</span><span class="book-title">更新<br>的心</span><span class="book-small">GROW IN FAITH</span></div></div>
+            <div class="product-info"><span class="product-category">生命與成長</span><h3>更新的心：走過低谷的盼望</h3><p>從信仰視角整理情緒、關係與生命方向。</p><strong class="product-price">NT$ 360</strong><button class="add-cart" data-product="sample-03">加入購物車</button></div>
+          </article>
+          <article class="product-card">
+            <div class="product-art"><div class="book-shape"><span class="book-small">SAMPLE BOOK</span><span class="book-title">愛的<br>練習</span><span class="book-small">FAMILY & LOVE</span></div></div>
+            <div class="product-info"><span class="product-category">家庭與關係</span><h3>愛的練習：建立溫柔的關係</h3><p>從理解與陪伴開始，練習在關係中彼此相愛。</p><strong class="product-price">NT$ 450</strong><button class="add-cart" data-product="sample-04">加入購物車</button></div>
+          </article>
+          <article class="product-card">
+            <div class="product-art"><div class="book-shape"><span class="book-small">SAMPLE BOOK</span><span class="book-title">箴言<br>智慧</span><span class="book-small">BIBLE STUDY</span></div></div>
+            <div class="product-info"><span class="product-category">信仰與聖經</span><h3>箴言智慧：每日一則生活省思</h3><p>透過箴言中的智慧，思考生活中的選擇。</p><strong class="product-price">NT$ 320</strong><button class="add-cart" data-product="sample-05">加入購物車</button></div>
+          </article>
+          <article class="product-card">
+            <div class="product-art"><div class="book-shape"><span class="book-small">SAMPLE BOOK</span><span class="book-title">恩典<br>時光</span><span class="book-small">GRACE NOTES</span></div></div>
+            <div class="product-info"><span class="product-category">靈修與生活</span><h3>恩典時光：寫給自己的靈修手帳</h3><p>用書寫記錄禱告、感恩與每天領受的恩典。</p><strong class="product-price">NT$ 290</strong><button class="add-cart" data-product="sample-06">加入購物車</button></div>
           </article>
         </div>
+        <p class="demo-notice">以上皆為網站功能展示用的虛擬商品與示範價格，並非實際販售品項。</p>
       </div>
     </section>
 
@@ -468,7 +491,19 @@
       menuToggle.setAttribute('aria-expanded', String(isOpen));
       menuToggle.textContent = isOpen ? '×' : '☰';
     });
-    mainNav.querySelectorAll('a').forEach(link => {
+
+    const demoCart = [];
+    document.querySelectorAll('.add-cart').forEach(button => {
+      button.addEventListener('click', () => {
+        const id = button.dataset.product;
+        demoCart.push(id);
+        button.textContent = '已加入（示範）';
+        button.disabled = true;
+        button.style.opacity = '.7';
+        window.alert('已加入示範購物車。此為展示功能，尚未連接正式結帳。');
+      });
+    });
+\n    mainNav.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         mainNav.classList.remove('open');
         menuToggle.setAttribute('aria-expanded', 'false');
