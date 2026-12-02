@@ -95,7 +95,7 @@
       color: var(--brown-dark); font: 12px var(--sans);
       letter-spacing: 1px;
     }
-    .menu-toggle {
+    .cart-count{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:20px;background:var(--olive);color:white;font:10px var(--sans)}\n    .menu-toggle {
       display: none; border: 1px solid var(--line);
       background: transparent; color: var(--ink);
       width: 40px; height: 40px; border-radius: 50%;
@@ -354,7 +354,7 @@
       <nav class="main-nav" id="mainNav" aria-label="主要導覽">
         <a href="index.html">首頁</a><a href="new.html">最近上架</a><a href="bible.html">聖經</a><a href="books.html">書籍</a><a href="media.html">影音商品</a><a href="gifts.html">文具禮品</a><a href="church.html">教會用品</a><a href="#about">關於書房</a>
       </nav>
-      <div class="header-actions">
+      <div class="header-actions">\n        <a class="header-link" href="cart.html">購物車 <span class="cart-count">0</span></a>
         <a class="header-link" href="#featured">探索選品　↗</a>
         <button class="menu-toggle" id="menuToggle" aria-label="開啟導覽選單" aria-expanded="false">☰</button>
       </div>
@@ -472,17 +472,11 @@
       menuToggle.textContent = isOpen ? '×' : '☰';
     });
 
-    const demoCart = [];
-    document.querySelectorAll('.add-cart').forEach(button => {
-      button.addEventListener('click', () => {
-        const id = button.dataset.product;
-        demoCart.push(id);
-        button.textContent = '已加入（示範）';
-        button.disabled = true;
-        button.style.opacity = '.7';
-        window.alert('已加入示範購物車。此為展示功能，尚未連接正式結帳。');
-      });
-    });
+    const cartKey='proverbsDemoCart';
+    function updateCartCount(){const cart=JSON.parse(localStorage.getItem(cartKey)||'[]');document.querySelectorAll('.cart-count').forEach(el=>el.textContent=cart.reduce((n,x)=>n+x.qty,0));}
+    const products={'sample-01':['與主同行：在日常中學習信靠',380,'信仰與聖經'],'sample-02':['安靜等候：四十日靈修練習',420,'靈修與生活'],'sample-03':['更新的心：走過低谷的盼望',360,'生命與成長'],'sample-04':['愛的練習：建立溫柔的關係',450,'家庭與關係'],'sample-05':['箴言智慧：每日一則生活省思',320,'信仰與聖經'],'sample-06':['恩典時光：寫給自己的靈修手帳',290,'靈修與生活']};
+    document.querySelectorAll('.add-cart').forEach(button=>button.addEventListener('click',()=>{const p=products[button.dataset.product];if(!p)return;const cart=JSON.parse(localStorage.getItem(cartKey)||'[]');const found=cart.find(x=>x.name===p[0]);if(found)found.qty++;else cart.push({name:p[0],price:p[1],category:p[2],qty:1});localStorage.setItem(cartKey,JSON.stringify(cart));updateCartCount();button.textContent='已加入購物車';}));
+    updateCartCount();
 \n    document.querySelectorAll('.nav-trigger').forEach(trigger => {
       trigger.addEventListener('click', () => {
         const group = trigger.closest('.nav-group');
