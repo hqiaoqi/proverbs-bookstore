@@ -242,7 +242,7 @@
     .product-info { padding: 22px; text-align: center; }
     .product-category { display:inline-block; margin-bottom:10px; color:var(--olive); font:10px var(--sans); letter-spacing:1px; }
     .product-price { display:block; margin-top:16px; color:var(--brown-dark); font:600 17px var(--sans); }
-    .add-cart { margin-top:14px; width:100%; min-height:42px; border:0; color:white; background:var(--brown); font:11px var(--sans); letter-spacing:1px; cursor:pointer; }
+    .qty-control{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 0}.qty-control button{width:34px;height:34px;border:1px solid var(--line);background:var(--paper);cursor:pointer}.qty-control input{width:48px;height:34px;text-align:center;border:1px solid var(--line)}.add-cart { margin-top:14px; width:100%; min-height:42px; border:0; color:white; background:var(--brown); font:11px var(--sans); letter-spacing:1px; cursor:pointer; }
     .add-cart:hover { background:var(--brown-dark); }
     .demo-notice { margin:28px 0 0; text-align:center; color:var(--muted); font:11px var(--sans); letter-spacing:.5px; }
     .product-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
@@ -379,7 +379,7 @@
 };
 function renderSampleProducts(sub){
  const items=sampleCatalog[sub]||[[sub+"・精選一","此為該子分類的商品展示範例。","360"],[sub+"・精選二","此為該子分類的另一款商品展示範例。","420"]];
- document.querySelector('.category-products').innerHTML=items.map(item=>'<article class="product-card"><div class="product-art"><div class="book-shape"><span class="book-small">PROVERBS BOOKSTORE</span><span class="book-title">'+item[0]+'</span><span class="book-small">SAMPLE ITEM</span></div></div><div class="product-info"><span class="product-category">'+sub+'</span><h3>'+item[0]+'</h3><p>'+item[1]+'</p><strong class="product-price">NT$ '+item[2]+'</strong><button class="add-cart" data-name="'+item[0]+'" data-price="'+item[2]+'" data-category="'+sub+'">加入購物車</button></div></article>').join('');
+ document.querySelector('.category-products').innerHTML=items.map(item=>'<article class="product-card"><div class="product-art"><div class="book-shape"><span class="book-small">PROVERBS BOOKSTORE</span><span class="book-title">'+item[0]+'</span><span class="book-small">SAMPLE ITEM</span></div></div><div class="product-info"><span class="product-category">'+sub+'</span><h3>'+item[0]+'</h3><p>'+item[1]+'</p><strong class="product-price">NT$ '+item[2]+'</strong><div class="qty-control"><button type="button" class="qty-minus">−</button><input class="qty-input" type="number" min="1" max="99" value="1"><button type="button" class="qty-plus">＋</button></div><button class="add-cart" data-name="'+item[0]+'" data-price="'+item[2]+'" data-category="'+sub+'">加入購物車</button></div></article>').join('');
 }
 function updateCartCount(){const cart=JSON.parse(localStorage.getItem('proverbsDemoCart')||'[]');document.querySelectorAll('.cart-count').forEach(el=>el.textContent=cart.reduce((n,x)=>n+x.qty,0));}
 document.addEventListener('click',e=>{const btn=e.target.closest('.add-cart');if(!btn)return;const cart=JSON.parse(localStorage.getItem('proverbsDemoCart')||'[]');const item=cart.find(x=>x.name===btn.dataset.name);if(item)item.qty++;else cart.push({name:btn.dataset.name,price:Number(btn.dataset.price),category:btn.dataset.category,qty:1});localStorage.setItem('proverbsDemoCart',JSON.stringify(cart));updateCartCount();btn.textContent='已加入購物車';});
