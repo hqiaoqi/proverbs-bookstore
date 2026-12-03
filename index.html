@@ -295,15 +295,14 @@
     }
     @media (max-width: 800px) {
       .header-inner { width: min(100% - 36px, 1200px); min-height: 72px; }
-      .menu-toggle { display: block; }
       .main-nav {
-        display: none; position: absolute; top: 72px; left: 0; right: 0;
-        padding: 18px 24px 24px; flex-direction: column; align-items: stretch;
-        gap: 0; max-height: calc(100vh - 72px); overflow-y:auto;
-        background: var(--paper); border-bottom: 1px solid var(--line);
+        display: flex; position: static; width: 100%; padding: 8px 0 12px;
+        flex-direction: row; align-items: center; gap: 20px;
+        overflow-x: auto; overflow-y: hidden; white-space: nowrap;
+        scrollbar-width: none; background: transparent; border: 0;
       }
-      .main-nav.open { display: flex; }
-      .main-nav > a, .nav-trigger { display:block; width:100%; padding:13px 0; text-align:left; border-bottom:1px solid var(--line); }
+      .main-nav::-webkit-scrollbar { display:none; }
+      .main-nav > a, .nav-trigger { display:inline-flex; width:auto; flex:0 0 auto; padding:8px 0; text-align:center; border:0; }
       .nav-group { display:block; height:auto; }
       .nav-trigger { border-bottom:1px solid var(--line); }
       .nav-dropdown { position:static; min-width:0; max-height:none; overflow:visible; display:none; margin:0 0 8px; padding:5px 0; border:0; border-left:2px solid #cbd4bb; box-shadow:none; background:#f0f5e5; }
@@ -355,11 +354,7 @@
       <nav class="main-nav" id="mainNav" aria-label="主要導覽">
         <a href="index.html">首頁</a><a href="new.html">最近上架</a><a class="nav-christmas" href="christmas.html">🎄 聖誕專區 ✦</a><a href="bible.html">聖經</a><a href="books.html">書籍</a><a href="media.html">影音商品</a><a href="gifts.html">文具禮品</a><a href="church.html">教會用品</a><a href="#about">關於書房</a>
       </nav>
-      <div class="header-actions">\n        <a class="header-link" href="cart.html">購物車 <span class="cart-count">0</span></a>
-        
-        <button class="menu-toggle" id="menuToggle" aria-label="開啟導覽選單" aria-expanded="false">☰</button>
       </div>
-    </div>
   </header>
 
   <main>
@@ -468,11 +463,13 @@
   <script>
     const menuToggle = document.getElementById('menuToggle');
     const mainNav = document.getElementById('mainNav');
-    menuToggle.addEventListener('click', () => {
-      const isOpen = mainNav.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-      menuToggle.textContent = isOpen ? '×' : '☰';
-    });
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener('click', () => {
+        const isOpen = mainNav.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+        menuToggle.textContent = isOpen ? '×' : '☰';
+      });
+    }
 
     const cartKey='proverbsDemoCart';
     function updateCartCount(){const cart=JSON.parse(localStorage.getItem(cartKey)||'[]');document.querySelectorAll('.cart-count').forEach(el=>el.textContent=cart.reduce((n,x)=>n+x.qty,0));}
@@ -504,13 +501,15 @@
         document.querySelectorAll('.nav-group').forEach(group => group.classList.remove('open'));
       });
     });
-    mainNav.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        mainNav.classList.remove('open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.textContent = '☰';
+    if (mainNav && menuToggle) {
+      mainNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mainNav.classList.remove('open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+          menuToggle.textContent = '☰';
+        });
       });
-    });
+    }
   </script>
 </body>
 </html>
