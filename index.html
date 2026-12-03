@@ -660,6 +660,54 @@ button:hover,.button-primary:hover,.primary:hover,.add-cart:hover{filter:brightn
       .product-price { font-size: 15px; }
     }
 
+  
+    /* 手機版導覽：只顯示主分類，隱藏所有子分類 */
+    @media (max-width: 600px) {
+      .main-nav {
+        position: static;
+        left: auto;
+        right: auto;
+        transform: none;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 24px;
+        padding: 0 18px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .main-nav::-webkit-scrollbar { display: none; }
+      .main-nav > a,
+      .main-nav .nav-category-link,
+      .main-nav .nav-christmas {
+        flex: 0 0 auto;
+        font-size: 17px;
+        line-height: 1.5;
+        letter-spacing: 1.5px;
+      }
+      .main-nav .nav-group {
+        flex: 0 0 auto;
+        height: auto;
+        display: block;
+      }
+      .main-nav .nav-heading {
+        display: flex;
+        align-items: center;
+      }
+      .main-nav .nav-trigger,
+      .main-nav .nav-dropdown {
+        display: none !important;
+      }
+      .main-nav a.cart-nav {
+        position: static;
+        flex: 0 0 auto;
+      }
+    }
+
   </style>
 </head>
 <body>
