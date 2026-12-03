@@ -183,18 +183,11 @@
     }
     .intro-art {
       min-height: 360px; position: relative; overflow: hidden;
-      background: #e8e1d5;
+      background: #e8e1d5 url("assets/grace.jpg") center center / cover no-repeat;
       display: grid; place-items: center;
     }
-    .intro-art::before {
-      content: ""; position: absolute; width: 260px; height: 260px;
-      border: 1px solid rgba(121,102,78,.3); border-radius: 50%;
-    }
-    .intro-art::after {
-      content: "恩典";
-      position: relative; color: var(--brown);
-      font-size: 72px; letter-spacing: 15px; font-weight: 400;
-    }
+    .intro-art::before,
+    .intro-art::after { content: none; }
     .intro-copy .eyebrow { margin-bottom: 18px; }
     .intro-copy h2 {
       font-size: 29px; line-height: 1.8; font-weight: 500;
