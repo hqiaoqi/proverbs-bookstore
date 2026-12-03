@@ -727,6 +727,29 @@ button:hover,.button-primary:hover,.primary:hover,.add-cart:hover{filter:brightn
       }
     }
 
+  
+    /* 商品卡片底部對齊：價格、數量與加入購物車保持一致 */
+    .product-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .product-art { flex: 0 0 auto; }
+    .product-info {
+      display: flex;
+      flex: 1 1 auto;
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .product-price {
+      margin-top: auto;
+      padding-top: 16px;
+    }
+    .qty-control,
+    .add-cart {
+      flex: 0 0 auto;
+    }
+
   </style>
 <body><div class="announcement">讓每一次閱讀，都成為與恩典相遇的時刻</div><header class="site-header"><div class="header-inner"><nav class="main-nav" id="mainNav" aria-label="主要導覽">
         <a class="brand" href="index.html" aria-label="箴言書房首頁"><img class="brand-logo" src="assets/proverbs_logo.webp_ca.png" alt="箴言書房 Proverbs Bookstore"></a>
