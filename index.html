@@ -479,10 +479,38 @@
     const cartKey='proverbsDemoCart';
     function updateCartCount(){const cart=JSON.parse(localStorage.getItem(cartKey)||'[]');document.querySelectorAll('.cart-count').forEach(el=>el.textContent=cart.reduce((n,x)=>n+x.qty,0));}
     const products={'sample-01':['與主同行：在日常中學習信靠',380,'信仰與聖經'],'sample-02':['安靜等候：四十日靈修練習',420,'靈修與生活'],'sample-03':['更新的心：走過低谷的盼望',360,'生命與成長'],'sample-04':['愛的練習：建立溫柔的關係',450,'家庭與關係'],'sample-05':['箴言智慧：每日一則生活省思',320,'信仰與聖經'],'sample-06':['恩典時光：寫給自己的靈修手帳',290,'靈修與生活']};
-    document.addEventListener('click',e=>{const stepper=e.target.closest('.qty-minus,.qty-plus');if(stepper){const input=stepper.parentElement.querySelector('.qty-input');const current=parseInt(input.value,10)||1;input.value=String(Math.max(1,Math.min(99,current+(stepper.classList.contains('qty-plus')?1:-1))));return;}const button=e.target.closest('.add-cart');if(!button)return;const p=products[button.dataset.product];if(!p)return;const qty=Math.max(1,Math.min(99,parseInt(button.parentElement.querySelector('.qty-input')?.value,10)||1));const cart=JSON.parse(localStorage.getItem(cartKey)||'[]');const found=cart.find(x=>x.name===p[0]);if(found)found.qty+=qty;else cart.push({name:p[0],price:p[1],category:p[2],qty});localStorage.setItem(cartKey,JSON.stringify(cart));updateCartCount();button.textContent='已加入購物車';});
+    document.addEventListener('click',e=>{
+      const stepper=e.target.closest('.qty-minus,.qty-plus');
+      if(stepper){
+        e.preventDefault();
+        const control=stepper.closest('.qty-control');
+        const input=control?.querySelector('.qty-input');
+        if(!input)return;
+        const current=parseInt(input.value,10)||1;
+        const next=current+(stepper.classList.contains('qty-plus')?1:-1);
+        input.value=String(Math.max(1,Math.min(99,next)));
+        return;
+      }
+      const button=e.target.closest('.add-cart');
+      if(!button)return;
+      e.preventDefault();
+      const product=products[button.dataset.product];
+      if(!product)return;
+      const card=button.closest('.product-card');
+      const input=card?.querySelector('.qty-input');
+      const qty=Math.max(1,Math.min(99,parseInt(input?.value,10)||1));
+      const cart=JSON.parse(localStorage.getItem(cartKey)||'[]');
+      const found=cart.find(item=>item.name===product[0]);
+      if(found)found.qty=Number(found.qty||0)+qty;
+      else cart.push({name:product[0],price:product[1],category:product[2],qty});
+      localStorage.setItem(cartKey,JSON.stringify(cart));
+      updateCartCount();
+      button.textContent='已加入購物車';
+    });
     updateCartCount();
     window.addEventListener("storage", e => { if (e.key === cartKey) updateCartCount(); });
-\n    document.querySelectorAll('.nav-trigger').forEach(trigger => {
+
+    document.querySelectorAll('.nav-trigger').forEach(trigger => {
       trigger.addEventListener('click', () => {
         const group = trigger.closest('.nav-group');
         const open = group.classList.toggle('open');
