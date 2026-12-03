@@ -459,6 +459,12 @@ button:hover,.button-primary:hover,.primary:hover,.add-cart:hover{filter:brightn
   }
   .main-nav>a.cart-nav{position:static!important;display:inline-flex!important;flex:0 0 auto!important}
 }
+
+/* On mobile, subcategories stay hidden until their own category is tapped */
+@media(max-width:800px){
+  .main-nav .nav-group:not(.open) .nav-dropdown{display:none!important}
+  .main-nav .nav-group.open .nav-dropdown{display:grid!important}
+}
 </style>
 </head>
 <body>
