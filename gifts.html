@@ -823,6 +823,58 @@ button:hover,.button-primary:hover,.primary:hover,.add-cart:hover{filter:brightn
       }
     }
 
+  
+    /* 手機版分類頁：導覽列緊貼公告列，分類內容與首頁容器同寬 */
+    @media (max-width: 800px) {
+      .site-header {
+        height: 76px !important;
+        min-height: 76px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .site-header .header-inner {
+        display: block !important;
+        box-sizing: border-box !important;
+        width: 100% !important;
+        height: 76px !important;
+        min-height: 76px !important;
+        max-height: 76px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .site-header .main-nav {
+        position: relative !important;
+        inset: auto !important;
+        box-sizing: border-box !important;
+        width: 100% !important;
+        height: 76px !important;
+        min-height: 76px !important;
+        max-height: 76px !important;
+        margin: 0 !important;
+        padding: 0 18px !important;
+        align-items: center !important;
+      }
+      .category-hero {
+        padding: 38px 0 42px !important;
+      }
+      .category-hero .container,
+      main > .section > .container {
+        width: min(1120px, calc(100% - 40px)) !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+      }
+      main > .section {
+        padding: 64px 0 !important;
+      }
+      .subcategory-list {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+      }
+    }
+
   </style>
 <body><div class="announcement">讓每一次閱讀，都成為與恩典相遇的時刻</div><header class="site-header"><div class="header-inner"><nav class="main-nav" id="mainNav" aria-label="主要導覽">
         <a class="brand" href="index.html" aria-label="箴言書房首頁"><img class="brand-logo" src="assets/proverbs_logo.webp_ca.png" alt="箴言書房 Proverbs Bookstore"></a>
