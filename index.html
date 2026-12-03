@@ -512,8 +512,16 @@
     document.querySelectorAll('.nav-trigger').forEach(trigger => {
       trigger.addEventListener('click', () => {
         const group = trigger.closest('.nav-group');
-        const open = group.classList.toggle('open');
-        trigger.setAttribute('aria-expanded', String(open));
+        const willOpen = !group.classList.contains('open');
+        document.querySelectorAll('.nav-group').forEach(item => {
+          item.classList.remove('open');
+          const button = item.querySelector('.nav-trigger');
+          if (button) button.setAttribute('aria-expanded', 'false');
+        });
+        if (willOpen) {
+          group.classList.add('open');
+          trigger.setAttribute('aria-expanded', 'true');
+        }
       });
     });
     document.querySelectorAll('.nav-dropdown a[data-filter], .nav-new[data-filter]').forEach(link => {
