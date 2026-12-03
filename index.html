@@ -348,7 +348,29 @@
       .footer-links { gap: 25px; }
       .copyright { flex-direction: column; gap: 8px; }
     }
-  .nav-christmas{color:#a34f45!important;white-space:nowrap}.nav-christmas:hover{color:#7d302b!important}</style>
+  .nav-christmas{color:#a34f45!important;white-space:nowrap}.nav-christmas:hover{color:#7d302b!important}
+/* Proverbs Bookstore — subtle motion system */
+@keyframes pbPageIn{from{opacity:0}to{opacity:1}}
+@keyframes pbDropdownIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+body{animation:pbPageIn .55s ease both}
+a,button,.product-card,.subcat-chip,.nav-dropdown{transition:color .22s ease,background-color .22s ease,border-color .22s ease,box-shadow .25s ease,transform .25s ease}
+.product-card{transition:transform .28s ease,box-shadow .28s ease}
+.product-card:hover{transform:translateY(-5px);box-shadow:0 12px 28px rgba(72,59,42,.09)}
+button:hover,.button-primary:hover,.primary:hover,.add-cart:hover{filter:brightness(1.04)}
+.nav-dropdown{animation:pbDropdownIn .2s ease both}
+.motion-reveal{opacity:1;transform:none}
+.motion-ready .motion-reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+.motion-ready .motion-reveal.is-visible{opacity:1;transform:translateY(0)}
+.product-grid .product-card:nth-child(2){transition-delay:.06s}
+.product-grid .product-card:nth-child(3){transition-delay:.12s}
+.product-grid .product-card:nth-child(4){transition-delay:.18s}
+.product-grid .product-card:nth-child(5){transition-delay:.24s}
+.product-grid .product-card:nth-child(6){transition-delay:.3s}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ .motion-ready .motion-reveal{opacity:1;transform:none}
+}
+</style>
 </head>
 <body>
   <div class="announcement">讓每一次閱讀，都成為與恩典相遇的時刻</div>
@@ -553,5 +575,32 @@
       });
     }
   </script>
+
+<script>
+(function(){
+  const selectors='.hero,.category-hero,.section-heading,.intro-grid,.product-card,.quote,.cart-item,.panel,.empty,.success,footer';
+  const reveal=(root=document)=>{
+    const items=root.querySelectorAll?root.querySelectorAll(selectors):[];
+    items.forEach(el=>{
+      if(el.classList.contains('motion-reveal'))return;
+      el.classList.add('motion-reveal');
+      if(!('IntersectionObserver' in window)){el.classList.add('is-visible');return;}
+      observer.observe(el);
+    });
+  };
+  if(!('IntersectionObserver' in window)){reveal();return;}
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}
+    });
+  },{threshold:.08,rootMargin:'0px 0px -35px 0px'});
+  reveal();
+  document.body.classList.add('motion-ready');
+  const watcher=new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(node=>{
+    if(node.nodeType===1){if(node.matches&&node.matches(selectors))reveal(node.parentNode||document);else reveal(node);}
+  })));
+  watcher.observe(document.body,{childList:true,subtree:true});
+})();
+</script>
 </body>
 </html>
