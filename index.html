@@ -375,6 +375,90 @@ button:hover,.button-primary:hover,.primary:hover,.add-cart:hover{filter:brightn
  .nav-trigger{width:38px;min-height:38px;border:0!important}
  .nav-group.open .nav-heading .nav-category-link{color:var(--olive)}
 }
+
+/* Mobile navigation: expand subcategories below the selected category */
+@media(max-width:800px){
+  .main-nav{
+    display:flex!important;
+    flex-wrap:wrap!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    gap:8px 18px!important;
+    overflow:visible!important;
+    white-space:normal!important;
+    padding:10px 0 14px!important;
+  }
+  .main-nav>a:not(.cart-nav){
+    display:inline-flex!important;
+    width:auto!important;
+    min-height:42px!important;
+    flex:0 0 auto!important;
+    padding:8px 0!important;
+    border:0!important;
+    white-space:nowrap!important;
+  }
+  .nav-group{
+    display:flex!important;
+    flex:0 0 auto!important;
+    width:auto!important;
+    height:auto!important;
+    min-height:42px!important;
+    align-items:center!important;
+    border:0!important;
+  }
+  .nav-heading{
+    display:flex!important;
+    width:auto!important;
+    min-height:42px!important;
+    align-items:center!important;
+    gap:5px!important;
+    border:0!important;
+  }
+  .nav-category-link{min-height:42px!important;padding:8px 0!important}
+  .nav-trigger{width:28px!important;min-width:28px!important;min-height:38px!important;padding:6px!important}
+  .nav-group.open{
+    display:flex!important;
+    flex:1 0 100%!important;
+    width:100%!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    gap:0!important;
+    padding:0 0 8px!important;
+    border-bottom:1px solid #ddd4c5!important;
+  }
+  .nav-group.open .nav-heading{
+    width:100%!important;
+    justify-content:flex-start!important;
+    border-bottom:1px solid #e4dccf!important;
+  }
+  .nav-group.open .nav-dropdown{
+    position:static!important;
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:2px 14px!important;
+    width:100%!important;
+    min-width:0!important;
+    max-height:none!important;
+    overflow:visible!important;
+    margin:0!important;
+    padding:8px 0 2px!important;
+    border:0!important;
+    box-shadow:none!important;
+    background:transparent!important;
+  }
+  .nav-group.open .nav-dropdown a{
+    display:flex!important;
+    align-items:center!important;
+    min-width:0!important;
+    min-height:38px!important;
+    padding:8px 10px!important;
+    line-height:1.5!important;
+    overflow-wrap:anywhere!important;
+    background:#f3efe6!important;
+    border-radius:2px!important;
+  }
+  .main-nav>a.cart-nav{position:static!important;display:inline-flex!important;flex:0 0 auto!important}
+}
 </style>
 </head>
 <body>
