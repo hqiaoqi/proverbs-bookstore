@@ -509,6 +509,7 @@
     updateCartCount();
     window.addEventListener("storage", e => { if (e.key === cartKey) updateCartCount(); });
 
+    document.querySelectorAll('.nav-group').forEach(group=>{group.addEventListener('pointerenter',()=>{document.querySelectorAll('.nav-group').forEach(other=>{if(other!==group){other.classList.remove('open');const button=other.querySelector('.nav-trigger');if(button)button.setAttribute('aria-expanded','false');if(other.contains(document.activeElement))document.activeElement.blur();}});});});
     document.querySelectorAll('.nav-trigger').forEach(trigger => {
       trigger.addEventListener('click', () => {
         const group = trigger.closest('.nav-group');
