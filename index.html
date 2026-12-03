@@ -812,6 +812,21 @@ button:hover,.button-primary:hover,.primary:hover,.add-cart:hover{filter:brightn
       justify-content: center !important;
     }
 
+  
+    /* 商品介紹統一預留兩行，避免單行商品把價格與購物車往上推 */
+    .product-info > p {
+      min-height: 3.4em !important;
+      line-height: 1.7 !important;
+      flex: 0 0 auto !important;
+      box-sizing: border-box !important;
+    }
+    @media (max-width: 600px) {
+      .product-info > p {
+        min-height: 3.4em !important;
+        line-height: 1.7 !important;
+      }
+    }
+
   </style>
 </head>
 <body>
