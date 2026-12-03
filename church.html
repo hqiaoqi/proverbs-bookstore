@@ -395,8 +395,9 @@ document.addEventListener('click',e=>{
  }
  const btn=e.target.closest('.add-cart');if(!btn)return;
  const cart=JSON.parse(localStorage.getItem('proverbsDemoCart')||'[]');
+ const qty=Math.max(1,Math.min(99,parseInt(btn.parentElement.querySelector('.qty-input')?.value,10)||1));
  const item=cart.find(x=>x.name===btn.dataset.name);
- if(item)item.qty++;else cart.push({name:btn.dataset.name,price:Number(btn.dataset.price),category:btn.dataset.category,qty:1});
+ if(item)item.qty+=qty;else cart.push({name:btn.dataset.name,price:Number(btn.dataset.price),category:btn.dataset.category,qty});
  localStorage.setItem('proverbsDemoCart',JSON.stringify(cart));updateCartCount();btn.textContent='已加入購物車';
 });
 updateCartCount();
