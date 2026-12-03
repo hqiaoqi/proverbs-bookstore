@@ -78,7 +78,8 @@
       color: var(--muted); font: 9px var(--sans);
       letter-spacing: 2.5px;
     }
-    .main-nav { position:absolute; left:50%; transform:translateX(-50%); display:flex; align-items:center; justify-content:center; gap:34px; white-space:nowrap; }
+    .main-nav { position:absolute; left:0; right:0; width:100%; transform:none; display:flex; align-items:center; justify-content:center; gap:34px; white-space:nowrap; }
+    .main-nav a.cart-nav { position:absolute; right:0; }
     .main-nav a {
       color: #625849; font-size: 13px; letter-spacing: 1px;
       transition: color .2s;
@@ -304,6 +305,7 @@
         scrollbar-width: none; background: transparent; border: 0;
       }
       .main-nav::-webkit-scrollbar { display:none; }
+      .main-nav a.cart-nav { position:static; }
       .main-nav > a, .nav-trigger { display:inline-flex; width:auto; flex:0 0 auto; padding:8px 0; text-align:center; border:0; }
       .nav-group { display:block; height:auto; }
       .nav-trigger { border-bottom:1px solid var(--line); }
@@ -354,7 +356,7 @@
     <div class="header-inner">
       <a class="brand" href="#home" aria-label="箴言書房首頁"><img class="brand-logo" src="assets/proverbs_logo.webp_ca.png" alt="箴言書房 Proverbs Bookstore"></a>
       <nav class="main-nav" id="mainNav" aria-label="主要導覽">
-        <a href="index.html">首頁</a><a href="new.html">最近上架</a><a class="nav-christmas" href="christmas.html">🎄 聖誕專區 ✦</a><a href="bible.html">聖經</a><a href="books.html">書籍</a><a href="media.html">影音商品</a><a href="gifts.html">文具禮品</a><a href="church.html">教會用品</a><a href="#about">關於書房</a><a href="cart.html">購物車</a>
+        <a href="index.html">首頁</a><a href="new.html">最近上架</a><a class="nav-christmas" href="christmas.html">🎄 聖誕專區 ✦</a><a href="bible.html">聖經</a><a href="books.html">書籍</a><a href="media.html">影音商品</a><a href="gifts.html">文具禮品</a><a href="church.html">教會用品</a><a href="#about">關於書房</a><a class="cart-nav" href="cart.html">購物車</a>
       </nav>
       </div>
   </header>
