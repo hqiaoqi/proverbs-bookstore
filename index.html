@@ -642,7 +642,25 @@ button:hover,.button-primary:hover,.primary:hover,.add-cart:hover{filter:brightn
   .main-nav>a.cart-nav{position:static!important;display:inline-flex!important;flex:0 0 auto!important}
 }
 @media(min-width:801px){.main-nav>.brand{position:absolute;left:0;top:50%;transform:translateY(-50%);z-index:2}}
-</style>
+
+    /* 商品列表：桌機每排 4 件，手機／平板每排 2 件 */
+    .product-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+    }
+    @media (max-width: 900px) {
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    }
+    @media (max-width: 600px) {
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .product-art { min-height: 190px; }
+      .product-info { padding: 16px 10px; }
+      .product-info h3 { font-size: 15px; letter-spacing: 1px; }
+      .product-info p { font-size: 11px; line-height: 1.7; }
+      .product-price { font-size: 15px; }
+    }
+
+  </style>
 </head>
 <body>
   <div class="announcement">讓每一次閱讀，都成為與恩典相遇的時刻</div>
