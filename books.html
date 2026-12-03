@@ -293,21 +293,21 @@
       color: #928675; font: 10px var(--sans); letter-spacing: 1px;
     }
     @media (max-width: 800px) {
-      .header-inner { width: min(100% - 36px, 1200px); min-height: 72px; }
-      .menu-toggle { display: block; }
+      .header-inner { width: min(100% - 36px, 1200px); min-height: 72px; gap: 14px; }
+      .menu-toggle { display: none; }
       .main-nav {
-        display: none; position: absolute; top: 72px; left: 0; right: 0;
-        padding: 18px 24px 24px; flex-direction: column; align-items: stretch;
-        gap: 0; max-height: calc(100vh - 72px); overflow-y:auto;
-        background: var(--paper); border-bottom: 1px solid var(--line);
+        display: flex; flex: 1 1 auto; min-width: 0;
+        align-items: center; justify-content: flex-end; gap: 12px;
+        overflow-x: auto; overflow-y: hidden; white-space: nowrap;
+        scrollbar-width: none;
       }
-      .main-nav.open { display: flex; }
-      .main-nav > a, .nav-trigger { display:block; width:100%; padding:13px 0; text-align:left; border-bottom:1px solid var(--line); }
-      .nav-group { display:block; height:auto; }
-      .nav-trigger { border-bottom:1px solid var(--line); }
-      .nav-dropdown { position:static; min-width:0; max-height:none; overflow:visible; display:none; margin:0 0 8px; padding:5px 0; border:0; border-left:2px solid #cbd4bb; box-shadow:none; background:#f0f5e5; }
-      .nav-group.open .nav-dropdown { display:block; }
-      .nav-dropdown a { padding:10px 16px; }
+      .main-nav::-webkit-scrollbar { display: none; }
+      .main-nav > a { display: inline-flex; flex: 0 0 auto; width: auto; padding: 10px 0; font-size: 11px; }
+      .nav-group { display: flex; flex: 0 0 auto; height: 72px; }
+      .nav-trigger { display: inline-flex; width: auto; padding: 10px 0; font-size: 11px; }
+      .nav-dropdown { position: absolute; top: 100%; left: 0; min-width: 190px; max-height: 65vh; overflow-y: auto; }
+      .nav-dropdown a { padding: 10px 16px; }
+      .header-actions { display: none; }
       .header-actions .header-link { display: none; }
       .hero { min-height: 570px; }
       .hero-inner, .container { width: min(100% - 40px, 1120px); }
