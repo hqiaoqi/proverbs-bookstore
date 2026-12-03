@@ -61,6 +61,8 @@
       gap: 30px;
     }
     .brand { display: flex; align-items: center; gap: 13px; flex-shrink: 0; }
+    .brand-logo { display:block; width:auto; height:66px; max-width:190px; object-fit:contain; }
+    @media (max-width: 600px) { .brand-logo { height:54px; max-width:150px; } }
     .brand-mark {
       width: 38px; height: 38px;
       display: grid; place-items: center;
@@ -347,10 +349,7 @@
 
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="#home" aria-label="箴言書房首頁">
-        <span class="brand-mark">箴</span>
-        <span><span class="brand-name">箴言書房</span><span class="brand-en">PROVERBS BOOKSTORE</span></span>
-      </a>
+      <a class="brand" href="#home" aria-label="箴言書房首頁"><img class="brand-logo" src="assets/proverbs-logo.webp.png" alt="箴言書房 Proverbs Bookstore"></a>
       <nav class="main-nav" id="mainNav" aria-label="主要導覽">
         <a href="index.html">首頁</a><a href="new.html">最近上架</a><a class="nav-christmas" href="christmas.html">🎄 聖誕專區 ✦</a><a href="bible.html">聖經</a><a href="books.html">書籍</a><a href="media.html">影音商品</a><a href="gifts.html">文具禮品</a><a href="church.html">教會用品</a><a href="#about">關於書房</a>
       </nav>
@@ -452,7 +451,7 @@
     <div class="container">
       <div class="footer-main">
         <div class="footer-brand">
-          <a class="brand" href="#home"><span class="brand-mark">箴</span><span><span class="brand-name">箴言書房</span><span class="brand-en">PROVERBS BOOKSTORE</span></span></a>
+          <a class="brand" href="#home"><img class="brand-logo" src="assets/proverbs-logo.webp.png" alt="箴言書房 Proverbs Bookstore"></a>
           <p>讓每一次閱讀，都成為與恩典相遇的時刻。</p>
         </div>
         <div class="footer-links">
