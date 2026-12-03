@@ -410,6 +410,6 @@ document.querySelectorAll('.subcat-chip').forEach(btn=>btn.addEventListener('cli
  renderSampleProducts(btn.dataset.sub);
 }));
 
-document.querySelectorAll('.nav-trigger').forEach(trigger=>{trigger.addEventListener('click',()=>{const group=trigger.closest('.nav-group');const open=group.classList.toggle('open');trigger.setAttribute('aria-expanded',String(open));});});
+document.querySelectorAll('.nav-trigger').forEach(trigger=>{trigger.addEventListener('click',()=>{const group=trigger.closest('.nav-group');const willOpen=!group.classList.contains('open');document.querySelectorAll('.nav-group').forEach(item=>{item.classList.remove('open');const button=item.querySelector('.nav-trigger');if(button)button.setAttribute('aria-expanded','false');});if(willOpen){group.classList.add('open');trigger.setAttribute('aria-expanded','true');}});});
 const params=new URLSearchParams(location.search);const initialSub=params.get('sub');if(initialSub){const target=[...document.querySelectorAll('.subcat-chip')].find(b=>b.dataset.sub===initialSub);if(target)target.click();}
 </script></body></html>
