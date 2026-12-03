@@ -246,6 +246,7 @@
     .product-info { padding: 22px; text-align: center; }
     .product-category { display:inline-block; margin-bottom:10px; color:var(--olive); font:10px var(--sans); letter-spacing:1px; }
     .product-price { display:block; margin-top:16px; color:var(--brown-dark); font:600 17px var(--sans); }
+    .qty-control{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 0}.qty-control button{width:34px;height:34px;border:1px solid var(--line);background:var(--paper);cursor:pointer}.qty-control input{width:48px;height:34px;text-align:center;border:1px solid var(--line);appearance:textfield;-moz-appearance:textfield}.qty-control input::-webkit-inner-spin-button,.qty-control input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
     .add-cart { margin-top:14px; width:100%; min-height:42px; border:0; color:white; background:var(--brown); font:11px var(--sans); letter-spacing:1px; cursor:pointer; }
     .add-cart:hover { background:var(--brown-dark); }
     .demo-notice { margin:28px 0 0; text-align:center; color:var(--muted); font:11px var(--sans); letter-spacing:.5px; }
@@ -405,27 +406,27 @@
         <div class="product-grid" id="productGrid">
           <article class="product-card" data-category="信仰與聖經 聖經 和合本">
             <div class="product-art"><div class="book-shape"><span class="book-small">SAMPLE BOOK</span><span class="book-title">與主<br>同行</span><span class="book-small">FAITH & LIFE</span></div></div>
-            <div class="product-info"><span class="product-category">信仰與聖經</span><h3>與主同行：在日常中學習信靠</h3><p>以簡單的默想與經文，陪伴每天的信仰生活。</p><strong class="product-price">NT$ 380</strong><button class="add-cart" data-product="sample-01">加入購物車</button></div>
+            <div class="product-info"><span class="product-category">信仰與聖經</span><h3>與主同行：在日常中學習信靠</h3><p>以簡單的默想與經文，陪伴每天的信仰生活。</p><strong class="product-price">NT$ 380</strong><div class="qty-control"><button type="button" class="qty-minus" aria-label="減少數量">−</button><input class="qty-input" type="number" min="1" max="99" value="1" aria-label="商品數量"><button type="button" class="qty-plus" aria-label="增加數量">＋</button></div><button class="add-cart" data-product="sample-01">加入購物車</button></div>
           </article>
           <article class="product-card" data-category="靈修與生活 書籍 靈命造就">
             <div class="product-art"><div class="book-shape"><span class="book-small">SAMPLE BOOK</span><span class="book-title">安靜<br>等候</span><span class="book-small">DAILY DEVOTION</span></div></div>
-            <div class="product-info"><span class="product-category">靈修與生活</span><h3>安靜等候：四十日靈修練習</h3><p>在忙碌之中，重新找回安靜親近神的時刻。</p><strong class="product-price">NT$ 420</strong><button class="add-cart" data-product="sample-02">加入購物車</button></div>
+            <div class="product-info"><span class="product-category">靈修與生活</span><h3>安靜等候：四十日靈修練習</h3><p>在忙碌之中，重新找回安靜親近神的時刻。</p><strong class="product-price">NT$ 420</strong><div class="qty-control"><button type="button" class="qty-minus" aria-label="減少數量">−</button><input class="qty-input" type="number" min="1" max="99" value="1" aria-label="商品數量"><button type="button" class="qty-plus" aria-label="增加數量">＋</button></div><button class="add-cart" data-product="sample-02">加入購物車</button></div>
           </article>
           <article class="product-card" data-category="生命與成長 書籍 人際生活">
             <div class="product-art"><div class="book-shape"><span class="book-small">SAMPLE BOOK</span><span class="book-title">更新<br>的心</span><span class="book-small">GROW IN FAITH</span></div></div>
-            <div class="product-info"><span class="product-category">生命與成長</span><h3>更新的心：走過低谷的盼望</h3><p>從信仰視角整理情緒、關係與生命方向。</p><strong class="product-price">NT$ 360</strong><button class="add-cart" data-product="sample-03">加入購物車</button></div>
+            <div class="product-info"><span class="product-category">生命與成長</span><h3>更新的心：走過低谷的盼望</h3><p>從信仰視角整理情緒、關係與生命方向。</p><strong class="product-price">NT$ 360</strong><div class="qty-control"><button type="button" class="qty-minus" aria-label="減少數量">−</button><input class="qty-input" type="number" min="1" max="99" value="1" aria-label="商品數量"><button type="button" class="qty-plus" aria-label="增加數量">＋</button></div><button class="add-cart" data-product="sample-03">加入購物車</button></div>
           </article>
           <article class="product-card" data-category="家庭與關係 書籍 人際生活">
             <div class="product-art"><div class="book-shape"><span class="book-small">SAMPLE BOOK</span><span class="book-title">愛的<br>練習</span><span class="book-small">FAMILY & LOVE</span></div></div>
-            <div class="product-info"><span class="product-category">家庭與關係</span><h3>愛的練習：建立溫柔的關係</h3><p>從理解與陪伴開始，練習在關係中彼此相愛。</p><strong class="product-price">NT$ 450</strong><button class="add-cart" data-product="sample-04">加入購物車</button></div>
+            <div class="product-info"><span class="product-category">家庭與關係</span><h3>愛的練習：建立溫柔的關係</h3><p>從理解與陪伴開始，練習在關係中彼此相愛。</p><strong class="product-price">NT$ 450</strong><div class="qty-control"><button type="button" class="qty-minus" aria-label="減少數量">−</button><input class="qty-input" type="number" min="1" max="99" value="1" aria-label="商品數量"><button type="button" class="qty-plus" aria-label="增加數量">＋</button></div><button class="add-cart" data-product="sample-04">加入購物車</button></div>
           </article>
           <article class="product-card" data-category="信仰與聖經 聖經 研經工具書">
             <div class="product-art"><div class="book-shape"><span class="book-small">SAMPLE BOOK</span><span class="book-title">箴言<br>智慧</span><span class="book-small">BIBLE STUDY</span></div></div>
-            <div class="product-info"><span class="product-category">信仰與聖經</span><h3>箴言智慧：每日一則生活省思</h3><p>透過箴言中的智慧，思考生活中的選擇。</p><strong class="product-price">NT$ 320</strong><button class="add-cart" data-product="sample-05">加入購物車</button></div>
+            <div class="product-info"><span class="product-category">信仰與聖經</span><h3>箴言智慧：每日一則生活省思</h3><p>透過箴言中的智慧，思考生活中的選擇。</p><strong class="product-price">NT$ 320</strong><div class="qty-control"><button type="button" class="qty-minus" aria-label="減少數量">−</button><input class="qty-input" type="number" min="1" max="99" value="1" aria-label="商品數量"><button type="button" class="qty-plus" aria-label="增加數量">＋</button></div><button class="add-cart" data-product="sample-05">加入購物車</button></div>
           </article>
           <article class="product-card" data-category="靈修與生活 書籍 靈命造就">
             <div class="product-art"><div class="book-shape"><span class="book-small">SAMPLE BOOK</span><span class="book-title">恩典<br>時光</span><span class="book-small">GRACE NOTES</span></div></div>
-            <div class="product-info"><span class="product-category">靈修與生活</span><h3>恩典時光：寫給自己的靈修手帳</h3><p>用書寫記錄禱告、感恩與每天領受的恩典。</p><strong class="product-price">NT$ 290</strong><button class="add-cart" data-product="sample-06">加入購物車</button></div>
+            <div class="product-info"><span class="product-category">靈修與生活</span><h3>恩典時光：寫給自己的靈修手帳</h3><p>用書寫記錄禱告、感恩與每天領受的恩典。</p><strong class="product-price">NT$ 290</strong><div class="qty-control"><button type="button" class="qty-minus" aria-label="減少數量">−</button><input class="qty-input" type="number" min="1" max="99" value="1" aria-label="商品數量"><button type="button" class="qty-plus" aria-label="增加數量">＋</button></div><button class="add-cart" data-product="sample-06">加入購物車</button></div>
           </article>
         </div>
         <p class="demo-notice">以上皆為網站功能展示用的虛擬商品與示範價格，並非實際販售品項。</p>
@@ -475,7 +476,7 @@
     const cartKey='proverbsDemoCart';
     function updateCartCount(){const cart=JSON.parse(localStorage.getItem(cartKey)||'[]');document.querySelectorAll('.cart-count').forEach(el=>el.textContent=cart.reduce((n,x)=>n+x.qty,0));}
     const products={'sample-01':['與主同行：在日常中學習信靠',380,'信仰與聖經'],'sample-02':['安靜等候：四十日靈修練習',420,'靈修與生活'],'sample-03':['更新的心：走過低谷的盼望',360,'生命與成長'],'sample-04':['愛的練習：建立溫柔的關係',450,'家庭與關係'],'sample-05':['箴言智慧：每日一則生活省思',320,'信仰與聖經'],'sample-06':['恩典時光：寫給自己的靈修手帳',290,'靈修與生活']};
-    document.querySelectorAll('.add-cart').forEach(button=>button.addEventListener('click',()=>{const p=products[button.dataset.product];if(!p)return;const cart=JSON.parse(localStorage.getItem(cartKey)||'[]');const found=cart.find(x=>x.name===p[0]);if(found)found.qty++;else cart.push({name:p[0],price:p[1],category:p[2],qty:1});localStorage.setItem(cartKey,JSON.stringify(cart));updateCartCount();button.textContent='已加入購物車';}));
+    document.addEventListener('click',e=>{const stepper=e.target.closest('.qty-minus,.qty-plus');if(stepper){const input=stepper.parentElement.querySelector('.qty-input');const current=parseInt(input.value,10)||1;input.value=String(Math.max(1,Math.min(99,current+(stepper.classList.contains('qty-plus')?1:-1))));return;}const button=e.target.closest('.add-cart');if(!button)return;const p=products[button.dataset.product];if(!p)return;const qty=Math.max(1,Math.min(99,parseInt(button.parentElement.querySelector('.qty-input')?.value,10)||1));const cart=JSON.parse(localStorage.getItem(cartKey)||'[]');const found=cart.find(x=>x.name===p[0]);if(found)found.qty+=qty;else cart.push({name:p[0],price:p[1],category:p[2],qty});localStorage.setItem(cartKey,JSON.stringify(cart));updateCartCount();button.textContent='已加入購物車';});
     updateCartCount();
 \n    document.querySelectorAll('.nav-trigger').forEach(trigger => {
       trigger.addEventListener('click', () => {
