@@ -762,6 +762,33 @@ button:hover,.button-primary:hover,.primary:hover,.add-cart:hover{filter:brightn
       flex: 0 0 42px;
     }
 
+  
+    /* 手機版：移除導覽列上方多餘留白 */
+    @media (max-width: 800px) {
+      .site-header {
+        height: 76px !important;
+        min-height: 76px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .header-inner {
+        height: 76px !important;
+        min-height: 76px !important;
+        max-height: 76px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .main-nav {
+        box-sizing: border-box !important;
+        height: 76px !important;
+        min-height: 76px !important;
+        max-height: 76px !important;
+        margin: 0 !important;
+        padding: 0 18px !important;
+        align-items: center !important;
+      }
+    }
+
   </style>
 <body><div class="announcement">讓每一次閱讀，都成為與恩典相遇的時刻</div><header class="site-header"><div class="header-inner"><nav class="main-nav" id="mainNav" aria-label="主要導覽">
         <a class="brand" href="index.html" aria-label="箴言書房首頁"><img class="brand-logo" src="assets/proverbs_logo.webp_ca.png" alt="箴言書房 Proverbs Bookstore"></a>
