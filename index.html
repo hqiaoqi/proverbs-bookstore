@@ -895,6 +895,36 @@ button:hover,.button-primary:hover,.primary:hover,.add-cart:hover{filter:brightn
       }
     }
 
+  
+    .newsletter-inner > .contact-open {
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+      letter-spacing: inherit;
+      color: #fff;
+      background: var(--brown, #79664e);
+      padding: 18px 34px;
+    }
+    .contact-dialog {
+      width: min(420px, calc(100% - 40px));
+      border: 1px solid rgba(121,102,78,.2);
+      padding: 0;
+      background: #f7f3ea;
+      color: #514537;
+      box-shadow: 0 18px 60px rgba(45,35,25,.22);
+    }
+    .contact-dialog::backdrop { background: rgba(35,29,22,.45); }
+    .contact-dialog-inner { position: relative; padding: 38px 30px 34px; text-align: center; }
+    .contact-close {
+      position: absolute; top: 10px; right: 16px;
+      border: 0; background: transparent; color: #79664e;
+      font-size: 28px; cursor: pointer;
+    }
+    .contact-dialog h2 { margin: 12px 0; font-size: 23px; font-weight: 500; letter-spacing: 2px; }
+    .contact-dialog p { color: var(--muted); font-size: 13px; line-height: 1.9; }
+    .contact-phone { display: inline-block; margin: 8px 0; color: #79664e; font: 600 24px var(--sans); text-decoration: none; }
+    .contact-hours { margin-bottom: 0; }
+
   </style>
 </head>
 <body>
@@ -998,9 +1028,21 @@ button:hover,.button-primary:hover,.primary:hover,.add-cart:hover{filter:brightn
     <section class="newsletter" id="contact">
       <div class="container newsletter-inner">
         <div><h2>讓閱讀，成為生活裡的美好習慣。</h2><p>箴言書房正在準備更多值得收藏的閱讀選品，期待與你相遇。</p></div>
-        <a href="mailto:">聯絡箴言書房</a>
+        <button type="button" class="contact-open" id="contactOpen">聯絡箴言書房</button>
       </div>
     </section>
+ 
+  <dialog class="contact-dialog" id="contactDialog" aria-labelledby="contactDialogTitle">
+    <div class="contact-dialog-inner">
+      <button type="button" class="contact-close" id="contactClose" aria-label="關閉">×</button>
+      <div class="eyebrow">CONTACT US</div>
+      <h2 id="contactDialogTitle">聯絡箴言書房</h2>
+      <p>歡迎透過電話與我們聯繫。</p>
+      <a class="contact-phone" href="tel:087329100">08-7329100</a>
+      <p class="contact-hours">周一至周六 10:00–19:00，周日公休。</p>
+    </div>
+  </dialog>
+
   </main>
 
   <footer>
@@ -1019,6 +1061,18 @@ button:hover,.button-primary:hover,.primary:hover,.add-cart:hover{filter:brightn
     </div>
   </footer>
   <script>
+
+    const contactDialog = document.getElementById('contactDialog');
+    const contactOpen = document.getElementById('contactOpen');
+    const contactClose = document.getElementById('contactClose');
+    if (contactDialog && contactOpen) {
+      contactOpen.addEventListener('click', () => contactDialog.showModal());
+      contactClose?.addEventListener('click', () => contactDialog.close());
+      contactDialog.addEventListener('click', event => {
+        if (event.target === contactDialog) contactDialog.close();
+      });
+    }
+
     const menuToggle = document.getElementById('menuToggle');
     const mainNav = document.getElementById('mainNav');
     if (menuToggle && mainNav) {
