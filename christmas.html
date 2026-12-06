@@ -162,7 +162,7 @@ button:hover,.button-primary:hover,.primary:hover,.add-cart:hover{filter:brightn
 .section-heading p{margin:16px 0 0;color:var(--muted);font-size:13px;letter-spacing:1px;line-height:2}
 .product-card{display:flex;flex-direction:column;height:100%;min-width:0;background:var(--white);border:1px solid var(--line);transition:transform .28s ease,box-shadow .28s ease}
 .product-card:hover{transform:translateY(-5px);box-shadow:0 12px 28px rgba(72,59,42,.09)}
-.product-art{min-height:260px;display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(145deg,#e9e2d6,#dcd2c2);flex:0 0 auto}
+.product-art{height:230px;min-height:230px;display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(145deg,#e9e2d6,#dcd2c2);flex:0 0 230px}
 .product-card:nth-child(2) .product-art{background:linear-gradient(145deg,#e5e5d9,#d2d3c3)}
 .product-card:nth-child(3) .product-art{background:linear-gradient(145deg,#e8dfd8,#d9c9bc)}
 .product-card:nth-child(4) .product-art{background:linear-gradient(145deg,#e8e6dc,#d8d8c9)}
@@ -185,8 +185,10 @@ footer{padding:55px 0 25px;background:#e8e1d5;border-top:1px solid #d7cdbd}
 .footer-brand p{color:var(--muted);font-size:12px;line-height:2;letter-spacing:1px}
 .footer-brand .brand-logo{width:150px;height:auto;max-width:100%;transform:none}
 .copyright{display:flex;justify-content:space-between;gap:20px;padding-top:22px;color:#968a79;font:10px var(--sans);letter-spacing:1px}
+.product-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;align-items:stretch}
+@media(max-width:900px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
 @media(max-width:800px){.category-hero{padding:65px 0 55px}.section{padding:64px 0}.container{width:min(1120px,calc(100% - 40px))}.site-header,.site-header .header-inner,.site-header .main-nav{height:76px!important;min-height:76px!important;max-height:76px!important;margin:0!important;padding-top:0!important;padding-bottom:0!important;box-sizing:border-box!important}.site-header .header-inner{width:100%!important;padding:0!important}.site-header .main-nav{padding-left:18px!important;padding-right:18px!important}.footer-main,.copyright{flex-direction:column;gap:12px}}
-@media(max-width:600px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product-art{min-height:190px}.product-info{padding:16px 10px}.product-info h3{font-size:15px;letter-spacing:1px}.product-info p{font-size:11px;line-height:1.7}.product-price{font-size:15px}.seasonal-package{width:108px;height:148px;padding:16px 10px}.package-title{font-size:18px}}
+@media(max-width:600px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product-art{height:190px;min-height:190px;flex-basis:190px}.product-info{padding:16px 10px}.product-info h3{font-size:15px;letter-spacing:1px}.product-info p{font-size:11px;line-height:1.7}.product-price{font-size:15px}}
 
 </style></head><body>
 <div class="announcement">讓每一次閱讀，都成為與恩典相遇的時刻</div><header class="site-header"><div class="header-inner"><nav class="main-nav" id="mainNav" aria-label="主要導覽">
