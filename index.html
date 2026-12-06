@@ -942,6 +942,36 @@ button:hover,.button-primary:hover,.primary:hover,.add-cart:hover{filter:brightn
       color: #fff;
     }
 
+  
+    .contact-phone-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 8px 0 2px;
+    }
+    .contact-phone-row .contact-phone { margin: 0; }
+    .copy-phone {
+      width: 34px;
+      height: 34px;
+      display: inline-grid;
+      place-items: center;
+      border: 1px solid rgba(121,102,78,.3);
+      border-radius: 50%;
+      color: #79664e;
+      background: transparent;
+      cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+    .copy-phone:hover { background: #79664e; color: #fff; }
+    .copy-phone-status {
+      display: block;
+      min-height: 18px;
+      color: #79664e;
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
   </style>
 </head>
 <body>
@@ -1055,7 +1085,16 @@ button:hover,.button-primary:hover,.primary:hover,.add-cart:hover{filter:brightn
       <div class="eyebrow">CONTACT US</div>
       <h2 id="contactDialogTitle">聯絡箴言書房</h2>
       <p>歡迎選擇以下方式聯絡我們。</p>
-      <a class="contact-phone" href="tel:087329100">08-7329100</a>
+      <div class="contact-phone-row">
+        <a class="contact-phone" href="tel:087329100">08-7329100</a>
+        <button type="button" class="copy-phone" id="copyPhone" aria-label="複製電話號碼" title="複製電話號碼">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+            <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path>
+          </svg>
+        </button>
+      </div>
+      <span class="copy-phone-status" id="copyPhoneStatus" role="status" aria-live="polite"></span>
       <a class="contact-facebook" href="https://www.facebook.com/profile.php?id=100057179271867" target="_blank" rel="noopener noreferrer">前往 Facebook 聯絡箴言書房</a>
       <p class="contact-hours">周一至周六 10:00–19:00，周日公休。</p>
     </div>
@@ -1079,6 +1118,27 @@ button:hover,.button-primary:hover,.primary:hover,.add-cart:hover{filter:brightn
     </div>
   </footer>
   <script>
+
+
+    const copyPhoneButton = document.getElementById('copyPhone');
+    const copyPhoneStatus = document.getElementById('copyPhoneStatus');
+    copyPhoneButton?.addEventListener('click', async () => {
+      const phoneNumber = '08-7329100';
+      try {
+        await navigator.clipboard.writeText(phoneNumber);
+      } catch (error) {
+        const temporaryInput = document.createElement('textarea');
+        temporaryInput.value = phoneNumber;
+        temporaryInput.style.position = 'fixed';
+        temporaryInput.style.opacity = '0';
+        document.body.appendChild(temporaryInput);
+        temporaryInput.select();
+        document.execCommand('copy');
+        temporaryInput.remove();
+      }
+      copyPhoneStatus.textContent = '電話號碼已複製';
+      copyPhoneButton.setAttribute('aria-label', '電話號碼已複製');
+    });
 
     const contactDialog = document.getElementById('contactDialog');
     const contactOpen = document.getElementById('contactOpen');
